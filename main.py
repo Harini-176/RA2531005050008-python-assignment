@@ -1,95 +1,81 @@
 
-print("=" * 45)
-print("       PASSWORD STRENGTH CHECKER")
-print("=" * 45)
+# PASSWORD STRENGTH CHECKER
 
+print("=" * 40)
+print("     PASSWORD STRENGTH CHECKER")
+print("=" * 40)
 
-password = input("\nEnter your password: ").strip()
-
+password = input("Enter your password: ").strip()
 
 symbols = set("@#$!%&*?")
 score = 0
-
-
-results = []
 tips = []
 
 if password == "":
-    print("\nPassword cannot be empty!")
+    print("Password cannot be empty!")
 
 else:
 
-   
+    print("\n--- PASSWORD RULES ---")
+
+    # Length
     if len(password) >= 8:
+        print("Length: PASS")
         score += 20
-        results.append("Length: PASS")
     else:
-        results.append("Length: FAIL")
-        tips.append("Use at least 8 characters.")
+        print("Length: FAIL")
+        tips.append("Use at least 8 characters")
 
- 
+    # Uppercase
     if any(ch.isupper() for ch in password):
+        print("Uppercase: PASS")
         score += 20
-        results.append("Uppercase: PASS")
     else:
-        results.append("Uppercase: FAIL")
-        tips.append("Add an uppercase letter (A-Z).")
+        print("Uppercase: FAIL")
+        tips.append("Add uppercase letter")
 
-    
+    # Lowercase
     if any(ch.islower() for ch in password):
+        print("Lowercase: PASS")
         score += 20
-        results.append("Lowercase: PASS")
     else:
-        results.append("Lowercase: FAIL")
-        tips.append("Add a lowercase letter (a-z).")
+        print("Lowercase: FAIL")
+        tips.append("Add lowercase letter")
 
-    
+    # Digits
     if any(ch.isdigit() for ch in password):
+        print("Digits: PASS")
         score += 20
-        results.append("Digit: PASS")
     else:
-        results.append("Digit: FAIL")
-        tips.append("Add a number (0-9).")
+        print("Digits: FAIL")
+        tips.append("Add a number")
 
-    
+    # Symbols
     if any(ch in symbols for ch in password):
+        print("Symbols: PASS")
         score += 20
-        results.append("Symbol: PASS")
     else:
-        results.append("Symbol: FAIL")
-        tips.append("Add a special symbol (@, #, $, !).")
+        print("Symbols: FAIL")
+        tips.append("Add a special symbol")
 
-    
-    print("\n" + "=" * 35)
-    print("       PASSWORD ANALYSIS")
-    print("=" * 35)
-
-    for result in results:
-        print(result)
-
+    # Password Score
     print("\nPassword Score:", score, "/100")
 
-  
+    # Password Strength
     if score == 100:
         print("Password Strength: STRONG")
-
     elif score >= 60:
         print("Password Strength: MEDIUM")
-
     else:
         print("Password Strength: WEAK")
 
-    
-    print("\n" + "=" * 35)
-    print("       IMPROVEMENT TIPS")
-    print("=" * 35)
+    # Improvement Tips
+    print("\n--- IMPROVEMENT TIPS ---")
 
     if len(tips) == 0:
-        print("Excellent! All basic rules are satisfied.")
-
+        print("Excellent! All rules are satisfied.")
     else:
         for tip in tips:
             print("-", tip)
 
-print("\nThank you for using Password Checker!")
-print("=" * 45)
+print("\nThank you!")
